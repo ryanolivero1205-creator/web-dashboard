@@ -1,0 +1,18 @@
+{%- comment -%}
+  Mobile sticky add-to-cart bar. Its submit button uses the HTML `form`
+  attribute to submit the real product form above (#product-form), so it
+  always adds whatever variant/quantity is currently selected there.
+{%- endcomment -%}
+<div class="sticky-cart-bar" data-sticky-cart-bar>
+  <div class="sticky-cart-bar__info">
+    <div class="sticky-cart-bar__title">{{ product.title }}</div>
+    <div class="sticky-cart-bar__price" data-sticky-price>{{ product.selected_or_first_available_variant.price | money }}</div>
+  </div>
+  <button type="submit" form="product-form" class="btn btn--primary" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+    {%- if product.selected_or_first_available_variant.available -%}
+      {{ 'products.product.add_to_cart' | t }}
+    {%- else -%}
+      {{ 'products.product.sold_out' | t }}
+    {%- endif -%}
+  </button>
+</div>

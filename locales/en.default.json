@@ -1,0 +1,98 @@
+{
+  "general": {
+    "search": {
+      "search": "Search",
+      "placeholder": "Search products",
+      "no_results": "No results found for \"{{ terms }}\"",
+      "tags": "tagged"
+    },
+    "pagination": {
+      "page": "Page"
+    },
+    "cart": {
+      "title": "Your cart",
+      "empty": "Your cart is empty",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "view_cart": "View cart",
+      "continue_shopping": "Continue shopping",
+      "remove": "Remove",
+      "quantity": "Quantity",
+      "update": "Update"
+    },
+    "newsletter_form": {
+      "title": "Get 10% off your first order 🐾",
+      "subtitle": "Join the FurGlow pack for grooming tips and exclusive deals.",
+      "email_placeholder": "Enter your email",
+      "submit": "Get my discount",
+      "success": "You're in! Check your inbox for your code.",
+      "close": "Close",
+      "no_thanks": "No thanks"
+    },
+    "social": {
+      "follow_us": "Follow us",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "facebook": "Facebook",
+      "youtube": "YouTube"
+    },
+    "footer": {
+      "copyright": "© {{ year }} FurGlow. All rights reserved.",
+      "payment_methods": "Secure payment"
+    },
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "cart_items": "{{ count }} items in cart"
+    },
+    "free_shipping": {
+      "banner": "🚚 Free shipping on orders over ${{ threshold }}",
+      "progress_remaining": "Add ${{ amount }} more for FREE shipping!",
+      "progress_reached": "You've unlocked FREE shipping! 🎉"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "buy_now": "Buy it now",
+      "quantity": "Quantity",
+      "view_full_details": "View full details",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "you_save": "You save {{ percent }}%"
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Menu",
+      "cart": "Cart",
+      "search": "Search"
+    },
+    "faq": {
+      "title": "Frequently asked questions"
+    },
+    "track_order": {
+      "title": "Track your order",
+      "order_number": "Order number",
+      "email": "Email",
+      "submit": "Track order",
+      "help_text": "Enter the order number and email you used at checkout."
+    },
+    "contact": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "message": "Message",
+      "submit": "Send message",
+      "success": "Thanks! We'll get back to you within 1 business day."
+    }
+  },
+  "404": {
+    "title": "Page not found",
+    "subtext": "The page you're looking for doesn't exist.",
+    "link": "Continue shopping"
+  }
+}

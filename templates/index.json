@@ -1,0 +1,237 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "3-in-1 Pet Grooming",
+        "heading": "Groom smarter. Shed less. Love more.",
+        "subheading": "The steam + brush + massage tool that gets your pet clean, calm, and shedding less — in half the time.",
+        "primary_cta_text": "Shop Now 🐾",
+        "primary_cta_link": "#bundles",
+        "secondary_cta_text": "See How It Works",
+        "secondary_cta_link": "#how-it-works"
+      },
+      "blocks": {
+        "badge-1": { "type": "badge", "settings": { "icon": "truck", "text": "Free shipping $35+" } },
+        "badge-2": { "type": "badge", "settings": { "icon": "shield", "text": "30-day guarantee" } },
+        "badge-3": { "type": "badge", "settings": { "icon": "paw", "text": "Vet-approved" } }
+      },
+      "block_order": ["badge-1", "badge-2", "badge-3"]
+    },
+    "benefits-bar": {
+      "type": "benefits-bar",
+      "blocks": {
+        "b1": { "type": "item", "settings": { "icon": "truck", "text": "Free shipping $35+" } },
+        "b2": { "type": "item", "settings": { "icon": "shield", "text": "30-day guarantee" } },
+        "b3": { "type": "item", "settings": { "icon": "paw", "text": "Vet-approved design" } },
+        "b4": { "type": "item", "settings": { "icon": "lock", "text": "Secure checkout" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
+    },
+    "problem": {
+      "type": "problem",
+      "settings": {
+        "eyebrow": "The struggle is real",
+        "heading": "Is pet hair taking over your home?",
+        "subheading": "You love your pet. You don't love finding fur on every couch, corner and black outfit."
+      },
+      "blocks": {
+        "p1": { "type": "point", "settings": { "text": "Fur on every piece of furniture, every single day 🛋️" } },
+        "p2": { "type": "point", "settings": { "text": "Brushing sessions your pet dreads (and fights you on) 😾" } },
+        "p3": { "type": "point", "settings": { "text": "Mats and tangles that regular brushes just can't handle" } },
+        "p4": { "type": "point", "settings": { "text": "Expensive grooming appointments every few weeks 💸" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"]
+    },
+    "solution": {
+      "type": "solution",
+      "settings": {
+        "eyebrow": "Meet FurGlow",
+        "heading": "The Steamy Pet Brush",
+        "body": "One tool, three jobs: warm steam loosens dirt and loose fur, soft bristles brush it away, and a gentle massage mode keeps your pet relaxed the whole time. Less shedding, less stress, more cuddles. 💚",
+        "cta_text": "Shop the Brush",
+        "cta_link": "#bundles"
+      }
+    },
+    "features": {
+      "type": "features-3in1",
+      "settings": {
+        "eyebrow": "One brush, three superpowers",
+        "heading": "3-in-1 grooming, done right"
+      },
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "steam", "title": "💧 Steam", "description": "Fine warm mist loosens dirt, dander and loose fur before you even brush — like a spa day at home." } },
+        "f2": { "type": "feature", "settings": { "icon": "brush", "title": "🪮 Brush", "description": "Soft silicone bristles glide through fur, lifting loose hair without pulling on skin or fur." } },
+        "f3": { "type": "feature", "settings": { "icon": "massage", "title": "💆 Massage", "description": "Gentle vibration mode boosts circulation and keeps even anxious pets calm and cooperative." } }
+      },
+      "block_order": ["f1", "f2", "f3"]
+    },
+    "how-it-works": {
+      "type": "how-it-works",
+      "settings": {
+        "eyebrow": "Simple as 1-2-3",
+        "heading": "How it works"
+      },
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Fill the water tank", "description": "Add water to the built-in tank — ready in seconds, no cords or outlets needed." } },
+        "s2": { "type": "step", "settings": { "title": "Press the steam button", "description": "A fine, warm mist releases as you brush, loosening dirt and loose fur." } },
+        "s3": { "type": "step", "settings": { "title": "Brush & massage", "description": "Glide over your pet's coat — soft bristles and gentle vibration do the rest." } }
+      },
+      "block_order": ["s1", "s2", "s3"]
+    },
+    "demo-video": {
+      "type": "demo-video",
+      "settings": {
+        "eyebrow": "See it in action",
+        "heading": "Watch the Steamy Pet Brush in action"
+      }
+    },
+    "before-after": {
+      "type": "before-after",
+      "settings": {
+        "eyebrow": "Real results",
+        "heading": "Before & after FurGlow"
+      },
+      "blocks": {
+        "ba1": { "type": "pair", "settings": { "pet_name": "pet" } }
+      },
+      "block_order": ["ba1"]
+    },
+    "comparison": {
+      "type": "comparison-table",
+      "settings": {
+        "eyebrow": "Why FurGlow",
+        "heading": "Steamy Pet Brush vs. a regular brush",
+        "column_a": "FurGlow Steamy Brush",
+        "column_b": "Regular brush"
+      },
+      "blocks": {
+        "r1": { "type": "row", "settings": { "feature": "Loosens fur with steam", "a_value": "yes", "b_value": "no" } },
+        "r2": { "type": "row", "settings": { "feature": "Reduces shedding around the house", "a_value": "yes", "b_value": "no" } },
+        "r3": { "type": "row", "settings": { "feature": "Calming massage mode", "a_value": "yes", "b_value": "no" } },
+        "r4": { "type": "row", "settings": { "feature": "Gentle on sensitive skin", "a_value": "yes", "b_value": "no" } },
+        "r5": { "type": "row", "settings": { "feature": "Cordless & portable", "a_value": "yes", "b_value": "yes" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5"]
+    },
+    "ideal-for": {
+      "type": "ideal-for",
+      "settings": {
+        "eyebrow": "Made for every coat",
+        "heading": "Ideal for",
+        "subheading": "Safe and effective for most dogs and cats, from short coats to double coats."
+      },
+      "blocks": {
+        "i1": { "type": "item", "settings": { "label": "Short-haired dogs" } },
+        "i2": { "type": "item", "settings": { "label": "Long-haired dogs" } },
+        "i3": { "type": "item", "settings": { "label": "Double-coat breeds" } },
+        "i4": { "type": "item", "settings": { "label": "Cats" } }
+      },
+      "block_order": ["i1", "i2", "i3", "i4"]
+    },
+    "bundles": {
+      "type": "bundle-pricing",
+      "settings": {
+        "eyebrow": "Choose your kit",
+        "heading": "Pick your FurGlow bundle",
+        "subheading": "Real prices, pulled straight from your product listings — always accurate."
+      },
+      "blocks": {
+        "bundle-1": {
+          "type": "bundle",
+          "settings": {
+            "title": "Single Brush",
+            "featured": false,
+            "features": "1x FurGlow Steamy Pet Brush\nRefillable water tank\n30-day money-back guarantee",
+            "cta_text": "Add to cart"
+          }
+        },
+        "bundle-2": {
+          "type": "bundle",
+          "settings": {
+            "title": "Complete Kit",
+            "featured": true,
+            "ribbon_text": "MOST POPULAR",
+            "features": "1x FurGlow Steamy Pet Brush\n1x Grooming glove\n1x Quick-dry towel\n30-day money-back guarantee",
+            "cta_text": "Add to cart"
+          }
+        }
+      },
+      "block_order": ["bundle-1", "bundle-2"]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "eyebrow": "Loved by pet parents",
+        "heading": "What customers are saying",
+        "show_demo_flag": true,
+        "demo_flag_text": "Sample reviews for layout preview — replace with real customer feedback before launch"
+      },
+      "blocks": {
+        "rev1": { "type": "review", "settings": { "rating": 5, "text": "This brush cut our grooming time in half and my dog actually enjoys it now.", "name": "J. R.", "meta": "Golden Retriever owner" } },
+        "rev2": { "type": "review", "settings": { "rating": 5, "text": "The steam setting is a game changer for my cat's mats. So much less fur on the couch.", "name": "A. M.", "meta": "Cat owner" } },
+        "rev3": { "type": "review", "settings": { "rating": 4, "text": "Great quality and easy to refill. Wish it came in more colors!", "name": "S. K.", "meta": "Verified buyer" } }
+      },
+      "block_order": ["rev1", "rev2", "rev3"]
+    },
+    "social-feed": {
+      "type": "social-feed",
+      "settings": {
+        "eyebrow": "Join the pack",
+        "heading": "@furglow on TikTok & Instagram"
+      },
+      "blocks": {
+        "sf1": { "type": "post", "settings": { "platform": "instagram" } },
+        "sf2": { "type": "post", "settings": { "platform": "tiktok" } },
+        "sf3": { "type": "post", "settings": { "platform": "instagram" } },
+        "sf4": { "type": "post", "settings": { "platform": "tiktok" } }
+      },
+      "block_order": ["sf1", "sf2", "sf3", "sf4"]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "Questions? Answers.",
+        "heading": "Frequently asked questions"
+      },
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "Is the steam safe for sensitive skin?", "answer": "<p>Yes — the steam setting produces a fine, gentle warm mist designed for pet skin. Start on the lowest setting if your pet has particularly sensitive skin.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "How long does the water tank last per use?", "answer": "<p>One fill typically covers a full grooming session for most dogs and cats. Refill anytime by unclipping the tank.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "Will this work on my long-haired / double-coat breed?", "answer": "<p>Yes — the steam helps loosen even dense undercoats, making the brush effective on long-haired and double-coat breeds.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "What if my pet doesn't like it?", "answer": "<p>Every order is covered by our 30-day money-back guarantee — if it's not a fit for your pet, reach out and we'll make it right.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "How long does shipping take?", "answer": "<p>See our shipping policy in the footer for current processing and delivery times.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"]
+    },
+    "guarantee": {
+      "type": "guarantee-shipping",
+      "settings": {
+        "eyebrow": "Shop with confidence",
+        "heading": "Our promise to you and your pet"
+      },
+      "blocks": {
+        "g1": { "type": "item", "settings": { "icon": "shield", "title": "30-day guarantee", "description": "Not the right fit for your pet? Contact us within 30 days for a full refund." } },
+        "g2": { "type": "item", "settings": { "icon": "truck", "title": "Fast, trackable shipping", "description": "Every order ships with tracking so you always know where it is." } },
+        "g3": { "type": "item", "settings": { "icon": "lock", "title": "Secure checkout", "description": "Your payment information is encrypted and never stored on our servers." } }
+      },
+      "block_order": ["g1", "g2", "g3"]
+    }
+  },
+  "order": [
+    "hero",
+    "benefits-bar",
+    "problem",
+    "solution",
+    "features",
+    "how-it-works",
+    "demo-video",
+    "before-after",
+    "comparison",
+    "ideal-for",
+    "bundles",
+    "reviews",
+    "social-feed",
+    "faq",
+    "guarantee"
+  ]
+}

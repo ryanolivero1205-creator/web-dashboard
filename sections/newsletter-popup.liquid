@@ -1,0 +1,47 @@
+{%- comment -%}
+  Uses Shopify's native customer/newsletter form (no third-party keys in theme
+  code). Install the official Klaviyo app to auto-sync these subscribers —
+  that's how Klaviyo's Shopify integration works, no custom API calls needed.
+{%- endcomment -%}
+<div class="newsletter-popup" data-newsletter-popup id="NewsletterPopup">
+  <div class="newsletter-popup__card">
+    <button class="newsletter-popup__close" type="button" data-newsletter-close aria-label="{{ 'general.newsletter_form.close' | t }}">
+      {% render 'icon', name: 'close', class: 'icon' %}
+    </button>
+
+    {% render 'icon', name: 'paw', class: 'icon' %}
+    <h3>{%- if section.settings.heading != blank -%}{{ section.settings.heading }}{%- else -%}{{ 'general.newsletter_form.title' | t }}{%- endif -%}</h3>
+    <p>{%- if section.settings.subheading != blank -%}{{ section.settings.subheading }}{%- else -%}{{ 'general.newsletter_form.subtitle' | t }}{%- endif -%}</p>
+
+    {%- form 'customer', id: 'NewsletterPopupForm', class: 'newsletter-popup__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter,popup">
+      <label class="visually-hidden" for="NewsletterPopupEmail">{{ 'general.newsletter_form.email_placeholder' | t }}</label>
+      <input
+        type="email"
+        id="NewsletterPopupEmail"
+        name="contact[email]"
+        class="newsletter-popup__input"
+        placeholder="{{ 'general.newsletter_form.email_placeholder' | t }}"
+        required
+      >
+      <button type="submit" class="btn btn--primary btn--block">{{ 'general.newsletter_form.submit' | t }}</button>
+      {%- if form.errors -%}
+        <p style="color:var(--color-accent-coral);font-size:.85rem;">{{ form.errors.messages.email }}</p>
+      {%- endif -%}
+    {%- endform -%}
+
+    <p class="newsletter-popup__success" data-newsletter-success {% if form.posted_successfully? %}style="display:block"{% endif %}>
+      {{ 'general.newsletter_form.success' | t }}
+    </p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Newsletter popup",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading" }
+  ]
+}
+{% endschema %}

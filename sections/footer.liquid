@@ -1,0 +1,68 @@
+<footer class="site-footer">
+  <div class="page-width footer-grid">
+    <div>
+      <a href="{{ routes.root_url }}" class="site-header__logo" style="color:#fff">
+        {%- if section.settings.logo != blank -%}
+          <img src="{{ section.settings.logo | image_url: width: 240 }}" alt="{{ shop.name }}" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}" style="width:120px;height:auto;">
+        {%- else -%}
+          {{ shop.name }}
+        {%- endif -%}
+      </a>
+      <p style="margin-top:1rem;max-width:320px;">{{ section.settings.tagline }}</p>
+      {%- if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_facebook != blank or settings.social_youtube != blank -%}
+      <div class="footer-social">
+        {%- if settings.social_instagram != blank -%}
+          <a href="{{ settings.social_instagram }}" aria-label="{{ 'general.social.instagram' | t }}">{% render 'icon', name: 'instagram' %}</a>
+        {%- endif -%}
+        {%- if settings.social_tiktok != blank -%}
+          <a href="{{ settings.social_tiktok }}" aria-label="{{ 'general.social.tiktok' | t }}">{% render 'icon', name: 'tiktok' %}</a>
+        {%- endif -%}
+        {%- if settings.social_facebook != blank -%}
+          <a href="{{ settings.social_facebook }}" aria-label="{{ 'general.social.facebook' | t }}">{% render 'icon', name: 'facebook' %}</a>
+        {%- endif -%}
+        {%- if settings.social_youtube != blank -%}
+          <a href="{{ settings.social_youtube }}" aria-label="{{ 'general.social.youtube' | t }}">{% render 'icon', name: 'youtube' %}</a>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+    </div>
+
+    <div>
+      <h4>{{ section.settings.menu_title }}</h4>
+      <ul>
+        {%- for link in section.settings.menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div>
+      <h4>{{ section.settings.legal_title }}</h4>
+      <ul>
+        {%- if shop.privacy_policy -%}<li><a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title }}</a></li>{%- endif -%}
+        {%- if shop.refund_policy -%}<li><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title }}</a></li>{%- endif -%}
+        {%- if shop.terms_of_service -%}<li><a href="{{ shop.terms_of_service.url }}">{{ shop.terms_of_service.title }}</a></li>{%- endif -%}
+        {%- if shop.shipping_policy -%}<li><a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title }}</a></li>{%- endif -%}
+      </ul>
+    </div>
+  </div>
+
+  {%- assign current_year = 'now' | date: '%Y' -%}
+  <div class="page-width footer-bottom">
+    <span>{{ 'general.footer.copyright' | t: year: current_year }}</span>
+    <span>{{ 'general.footer.payment_methods' | t }}</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Footer logo (optional)" },
+    { "type": "textarea", "id": "tagline", "label": "Tagline", "default": "Groom smarter. Shed less. Love more. FurGlow makes grooming day the best day. 🐾" },
+    { "type": "text", "id": "menu_title", "label": "Menu column title", "default": "Shop" },
+    { "type": "link_list", "id": "menu", "label": "Footer menu", "default": "footer" },
+    { "type": "text", "id": "legal_title", "label": "Legal column title", "default": "Policies" }
+  ]
+}
+{% endschema %}

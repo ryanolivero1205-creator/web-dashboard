@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_rating": true,
+        "trust_badges": "30-day money-back guarantee\nFree shipping on orders $35+\nSecure checkout"
+      }
+    },
+    "features": {
+      "type": "features-3in1",
+      "settings": {
+        "eyebrow": "One brush, three superpowers",
+        "heading": "3-in-1 grooming, done right"
+      },
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "steam", "title": "💧 Steam", "description": "Fine warm mist loosens dirt, dander and loose fur before you even brush." } },
+        "f2": { "type": "feature", "settings": { "icon": "brush", "title": "🪮 Brush", "description": "Soft silicone bristles glide through fur, lifting loose hair without pulling." } },
+        "f3": { "type": "feature", "settings": { "icon": "massage", "title": "💆 Massage", "description": "Gentle vibration mode boosts circulation and keeps pets calm." } }
+      },
+      "block_order": ["f1", "f2", "f3"]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "Questions? Answers.",
+        "heading": "Frequently asked questions"
+      },
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "Is the steam safe for sensitive skin?", "answer": "<p>Yes — the steam setting produces a fine, gentle warm mist designed for pet skin.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "What if my pet doesn't like it?", "answer": "<p>Every order is covered by our 30-day money-back guarantee.</p>" } }
+      },
+      "block_order": ["q1", "q2"]
+    }
+  },
+  "order": ["main", "features", "faq"]
+}

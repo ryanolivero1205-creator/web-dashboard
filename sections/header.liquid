@@ -1,0 +1,63 @@
+<header class="site-header">
+  <div class="page-width site-header__inner">
+    <button class="mobile-nav-toggle" type="button" data-mobile-nav-toggle aria-expanded="false" aria-controls="MobileNav">
+      {% render 'icon', name: 'menu', class: 'icon' %}
+      <span class="visually-hidden">{{ 'sections.header.menu' | t }}</span>
+    </button>
+
+    <a href="{{ routes.root_url }}" class="site-header__logo">
+      {%- if section.settings.logo != blank -%}
+        <img
+          src="{{ section.settings.logo | image_url: width: 280 }}"
+          alt="{{ shop.name }}"
+          width="{{ section.settings.logo.width }}"
+          height="{{ section.settings.logo.height }}"
+          style="--logo-height: {{ settings.logo_width | divided_by: 3.2 }}px"
+          loading="eager"
+        >
+      {%- else -%}
+        {{ shop.name }}
+      {%- endif -%}
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="site-header__icons">
+      <a href="{{ routes.search_url }}" class="site-header__icon-btn" aria-label="{{ 'sections.header.search' | t }}">
+        {% render 'icon', name: 'search', class: 'icon' %}
+      </a>
+      <a href="{{ routes.cart_url }}" class="site-header__icon-btn" aria-label="{{ 'sections.header.cart' | t }}">
+        {% render 'icon', name: 'cart', class: 'icon' %}
+        {%- if cart.item_count > 0 -%}
+          <span class="cart-count">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav__overlay" data-mobile-nav-overlay></div>
+<nav id="MobileNav" class="mobile-nav" data-mobile-nav aria-label="Mobile">
+  <button class="mobile-nav-toggle" type="button" data-mobile-nav-close aria-label="{{ 'general.accessibility.close' | t }}">
+    {% render 'icon', name: 'close', class: 'icon' %}
+  </button>
+  <ul>
+    {%- for link in section.settings.menu.links -%}
+      <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+    {%- endfor -%}
+  </ul>
+</nav>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo (optional, overrides theme settings logo)" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

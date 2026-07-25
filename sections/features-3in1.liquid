@@ -1,0 +1,64 @@
+<section class="section">
+  <div class="page-width">
+    <div class="section__header" data-animate>
+      {%- if section.settings.eyebrow != blank -%}<span class="section__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="section__title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}<p class="section__subtitle">{{ section.settings.subheading }}</p>{%- endif -%}
+    </div>
+
+    <div class="feature-grid" data-animate-group>
+      {%- for block in section.blocks -%}
+        <div class="feature-card" data-animate data-tilt style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <div class="feature-card__icon">
+            {% render 'icon', name: block.settings.icon %}
+          </div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.description }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Features 3-in-1",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "One brush, three superpowers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "3-in-1 grooming, done right" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "steam",
+          "options": [
+            { "value": "steam", "label": "Steam" },
+            { "value": "brush", "label": "Brush" },
+            { "value": "massage", "label": "Massage" },
+            { "value": "paw", "label": "Paw" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Steam" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Fine warm mist loosens dirt, dander and loose fur before you even brush." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features 3-in-1",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "steam", "title": "💧 Steam", "description": "Fine warm mist loosens dirt, dander and loose fur before you even brush — like a spa day at home." } },
+        { "type": "feature", "settings": { "icon": "brush", "title": "🪮 Brush", "description": "Soft silicone bristles glide through fur, lifting loose hair without pulling on skin or fur." } },
+        { "type": "feature", "settings": { "icon": "massage", "title": "💆 Massage", "description": "Gentle vibration mode boosts circulation and keeps even anxious pets calm and cooperative." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,56 @@
+<section class="section">
+  <div class="page-width split">
+    <div data-animate>
+      {%- if section.settings.eyebrow != blank -%}<span class="section__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="section__title">{{ section.settings.heading }}</h2>
+      <p class="section__subtitle" style="text-align:left;margin:0;">{{ section.settings.subheading }}</p>
+      <ul class="pain-points">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            {% render 'icon', name: 'close' %}
+            <span>{{ block.settings.text }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="split__media" data-animate data-tilt>
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}" loading="lazy" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}">
+      {%- else -%}
+        <div style="aspect-ratio:1/1;"></div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Problem",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The struggle is real" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Is pet hair taking over your home?" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "You love your pet. You don't love finding fur on every couch, corner and black outfit." },
+    { "type": "image_picker", "id": "image", "label": "Image" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Pain point",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Fur on every piece of furniture, every single day" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Problem",
+      "blocks": [
+        { "type": "point", "settings": { "text": "Fur on every piece of furniture, every single day 🛋️" } },
+        { "type": "point", "settings": { "text": "Brushing sessions your pet dreads (and fights you on) 😾" } },
+        { "type": "point", "settings": { "text": "Mats and tangles that regular brushes just can't handle" } },
+        { "type": "point", "settings": { "text": "Expensive grooming appointments every few weeks 💸" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

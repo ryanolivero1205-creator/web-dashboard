@@ -1,0 +1,98 @@
+{
+  "general": {
+    "search": {
+      "search": "Buscar",
+      "placeholder": "Buscar productos",
+      "no_results": "No se encontraron resultados para \"{{ terms }}\"",
+      "tags": "etiquetado"
+    },
+    "pagination": {
+      "page": "Página"
+    },
+    "cart": {
+      "title": "Tu carrito",
+      "empty": "Tu carrito está vacío",
+      "subtotal": "Subtotal",
+      "checkout": "Finalizar compra",
+      "view_cart": "Ver carrito",
+      "continue_shopping": "Seguir comprando",
+      "remove": "Eliminar",
+      "quantity": "Cantidad",
+      "update": "Actualizar"
+    },
+    "newsletter_form": {
+      "title": "Obtén 10% de descuento en tu primera compra 🐾",
+      "subtitle": "Únete a la manada FurGlow y recibe tips de grooming y ofertas exclusivas.",
+      "email_placeholder": "Ingresa tu correo",
+      "submit": "Quiero mi descuento",
+      "success": "¡Listo! Revisa tu correo para tu código.",
+      "close": "Cerrar",
+      "no_thanks": "No, gracias"
+    },
+    "social": {
+      "follow_us": "Síguenos",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "facebook": "Facebook",
+      "youtube": "YouTube"
+    },
+    "footer": {
+      "copyright": "© {{ year }} FurGlow. Todos los derechos reservados.",
+      "payment_methods": "Pago seguro"
+    },
+    "accessibility": {
+      "skip_to_content": "Saltar al contenido",
+      "close": "Cerrar",
+      "menu": "Menú",
+      "cart_items": "{{ count }} artículos en el carrito"
+    },
+    "free_shipping": {
+      "banner": "🚚 Envío gratis en pedidos mayores a ${{ threshold }}",
+      "progress_remaining": "¡Agrega ${{ amount }} más para envío GRATIS!",
+      "progress_reached": "¡Desbloqueaste envío GRATIS! 🎉"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Agregar al carrito",
+      "sold_out": "Agotado",
+      "unavailable": "No disponible",
+      "buy_now": "Comprar ahora",
+      "quantity": "Cantidad",
+      "view_full_details": "Ver detalles completos",
+      "regular_price": "Precio regular",
+      "sale_price": "Precio de oferta",
+      "you_save": "Ahorras {{ percent }}%"
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Menú",
+      "cart": "Carrito",
+      "search": "Buscar"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes"
+    },
+    "track_order": {
+      "title": "Rastrea tu pedido",
+      "order_number": "Número de pedido",
+      "email": "Correo electrónico",
+      "submit": "Rastrear pedido",
+      "help_text": "Ingresa el número de pedido y el correo que usaste al pagar."
+    },
+    "contact": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono (opcional)",
+      "message": "Mensaje",
+      "submit": "Enviar mensaje",
+      "success": "¡Gracias! Te responderemos dentro de 1 día hábil."
+    }
+  },
+  "404": {
+    "title": "Página no encontrada",
+    "subtext": "La página que buscas no existe.",
+    "link": "Seguir comprando"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "logo_width": 140,
+      "color_primary": "#2F9E6E",
+      "color_primary_dark": "#1B5E42",
+      "color_mint_light": "#E8F5EC",
+      "color_bg": "#FAFAF8",
+      "color_accent_coral": "#FF7A59",
+      "color_accent_gold": "#FFC94D",
+      "color_text": "#232823",
+      "color_text_secondary": "#6B7280",
+      "color_border": "#E7EAE7",
+      "color_white": "#FFFFFF",
+      "font_heading": "fraunces_n6",
+      "font_body": "dm_sans_n4",
+      "font_accent": "poppins_n6",
+      "page_width": 1280,
+      "section_spacing": 96,
+      "enable_scroll_animations": true,
+      "enable_tilt_effect": true,
+      "free_shipping_enabled": true,
+      "free_shipping_threshold": 35,
+      "social_instagram": "",
+      "social_tiktok": "",
+      "social_facebook": "",
+      "social_youtube": "",
+      "tiktok_pixel_id": "",
+      "ga_measurement_id": "",
+      "gtm_container_id": "",
+      "klaviyo_public_key": ""
+    }
+  }
+}

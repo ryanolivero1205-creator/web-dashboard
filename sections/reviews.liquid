@@ -1,0 +1,73 @@
+<!--
+  Placeholder reviews for layout/demo purposes only — replace with real customer
+  feedback, or install Judge.me / Loox and swap this section's contents for
+  their review-grid embed snippet once you have real reviews.
+-->
+<section class="section">
+  <div class="page-width">
+    <div class="section__header" data-animate>
+      {%- if section.settings.eyebrow != blank -%}<span class="section__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="section__title">{{ section.settings.heading }}</h2>
+    </div>
+
+    {%- if section.settings.show_demo_flag -%}
+      <div style="text-align:center;">
+        <span class="demo-content-flag">{{ section.settings.demo_flag_text }}</span>
+      </div>
+    {%- endif -%}
+
+    <div class="review-grid" data-animate-group>
+      {%- for block in section.blocks -%}
+        <div class="review-card" data-animate style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <div class="review-card__stars">
+            {%- for i in (1..5) -%}
+              {%- if i <= block.settings.rating -%}{% render 'icon', name: 'star' %}{%- endif -%}
+            {%- endfor -%}
+          </div>
+          <p>&ldquo;{{ block.settings.text }}&rdquo;</p>
+          <div class="review-card__author">
+            <span class="review-card__avatar">{{ block.settings.name | slice: 0 }}</span>
+            <div>
+              <div class="review-card__name">{{ block.settings.name }}</div>
+              {%- if block.settings.meta != blank -%}<div class="review-card__meta">{{ block.settings.meta }}</div>{%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Loved by pet parents" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What customers are saying" },
+    { "type": "checkbox", "id": "show_demo_flag", "label": "Show 'demo content' flag", "default": true, "info": "Keep this on until you replace the sample reviews below with real customer feedback." },
+    { "type": "text", "id": "demo_flag_text", "label": "Demo flag text", "default": "Sample reviews for layout preview — replace with real customer feedback before launch" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "default": 5 },
+        { "type": "textarea", "id": "text", "label": "Review text", "default": "This brush cut our grooming time in half and my dog actually enjoys it now." },
+        { "type": "text", "id": "name", "label": "Customer name / initials", "default": "J. R." },
+        { "type": "text", "id": "meta", "label": "Meta (e.g. pet breed, verified buyer)", "default": "Golden Retriever owner" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews",
+      "blocks": [
+        { "type": "review", "settings": { "rating": 5, "text": "This brush cut our grooming time in half and my dog actually enjoys it now.", "name": "J. R.", "meta": "Golden Retriever owner" } },
+        { "type": "review", "settings": { "rating": 5, "text": "The steam setting is a game changer for my cat's mats. So much less fur on the couch.", "name": "A. M.", "meta": "Cat owner" } },
+        { "type": "review", "settings": { "rating": 4, "text": "Great quality and easy to refill. Wish it came in more colors!", "name": "S. K.", "meta": "Verified buyer" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

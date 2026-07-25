@@ -1,0 +1,68 @@
+<section class="section">
+  <div class="page-width">
+    <div class="section__header" data-animate>
+      {%- if section.settings.eyebrow != blank -%}<span class="section__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="section__title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="comparison-table-wrap" data-animate>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>{{ section.settings.column_a }}</th>
+            <th>{{ section.settings.column_b }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <td>{{ block.settings.feature }}</td>
+              <td class="{% if block.settings.a_value == 'yes' %}yes{% else %}no{% endif %}">
+                {%- if block.settings.a_value == 'yes' -%}{% render 'icon', name: 'check' %}{%- else -%}—{%- endif -%}
+              </td>
+              <td class="{% if block.settings.b_value == 'yes' %}yes{% else %}no{% endif %}">
+                {%- if block.settings.b_value == 'yes' -%}{% render 'icon', name: 'check' %}{%- else -%}—{%- endif -%}
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comparison table",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why FurGlow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Steamy Pet Brush vs. a regular brush" },
+    { "type": "text", "id": "column_a", "label": "Column A label", "default": "FurGlow Steamy Brush" },
+    { "type": "text", "id": "column_b", "label": "Column B label", "default": "Regular brush" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature", "default": "Reduces shedding" },
+        { "type": "select", "id": "a_value", "label": "Column A", "default": "yes", "options": [{ "value": "yes", "label": "Yes" }, { "value": "no", "label": "No" }] },
+        { "type": "select", "id": "b_value", "label": "Column B", "default": "no", "options": [{ "value": "yes", "label": "Yes" }, { "value": "no", "label": "No" }] }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison table",
+      "blocks": [
+        { "type": "row", "settings": { "feature": "Loosens fur with steam", "a_value": "yes", "b_value": "no" } },
+        { "type": "row", "settings": { "feature": "Reduces shedding around the house", "a_value": "yes", "b_value": "no" } },
+        { "type": "row", "settings": { "feature": "Calming massage mode", "a_value": "yes", "b_value": "no" } },
+        { "type": "row", "settings": { "feature": "Gentle on sensitive skin", "a_value": "yes", "b_value": "no" } },
+        { "type": "row", "settings": { "feature": "Cordless & portable", "a_value": "yes", "b_value": "yes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "Questions? Answers.",
+        "heading": "Frequently asked questions"
+      }
+    }
+  },
+  "order": ["main"]
+}

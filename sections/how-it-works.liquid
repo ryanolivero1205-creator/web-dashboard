@@ -1,0 +1,48 @@
+<section id="how-it-works" class="section">
+  <div class="page-width">
+    <div class="section__header" data-animate>
+      {%- if section.settings.eyebrow != blank -%}<span class="section__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="section__title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="steps">
+      {%- for block in section.blocks -%}
+        <div class="step" data-animate style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <div class="step__number"></div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.description }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How it works",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Simple as 1-2-3" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How it works" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Fill the water tank" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Add water to the built-in tank — ready in seconds, no cords or outlets needed." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How it works",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Fill the water tank", "description": "Add water to the built-in tank — ready in seconds, no cords or outlets needed." } },
+        { "type": "step", "settings": { "title": "Press the steam button", "description": "A fine, warm mist releases as you brush, loosening dirt and loose fur." } },
+        { "type": "step", "settings": { "title": "Brush & massage", "description": "Glide over your pet's coat — soft bristles and gentle vibration do the rest." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

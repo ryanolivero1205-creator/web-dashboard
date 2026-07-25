@@ -1,0 +1,97 @@
+<section class="section hero-section">
+  <div class="page-width hero">
+    <div class="hero__content" data-animate>
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="section__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h1 class="hero__title">{{ section.settings.heading }}</h1>
+      <p class="hero__subtitle">{{ section.settings.subheading }}</p>
+
+      <div class="hero__ctas">
+        {%- if section.settings.primary_cta_text != blank -%}
+          <a href="{{ section.settings.primary_cta_link | default: '#bundles' }}" class="btn btn--primary">{{ section.settings.primary_cta_text }}</a>
+        {%- endif -%}
+        {%- if section.settings.secondary_cta_text != blank -%}
+          <a href="{{ section.settings.secondary_cta_link | default: '#how-it-works' }}" class="btn btn--outline">{{ section.settings.secondary_cta_text }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+      <div class="hero__badges">
+        {%- for block in section.blocks -%}
+          <span class="badge badge--mint" {{ block.shopify_attributes }}>
+            {% render 'icon', name: block.settings.icon, class: 'icon' %}
+            {{ block.settings.text }}
+          </span>
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+    </div>
+
+    <div class="hero__media" data-animate data-tilt>
+      {%- if section.settings.image != blank -%}
+        <img
+          src="{{ section.settings.image | image_url: width: 1200 }}"
+          alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+          loading="eager"
+          fetchpriority="high"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+        >
+      {%- else -%}
+        <div style="aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:var(--color-primary);">
+          {% render 'icon', name: 'paw', class: 'icon' %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "3-in-1 Pet Grooming" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Groom smarter. Shed less. Love more." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "The steam + brush + massage tool that gets your pet clean, calm, and shedding less — in half the time." },
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "text", "id": "primary_cta_text", "label": "Primary button text", "default": "Shop Now 🐾" },
+    { "type": "url", "id": "primary_cta_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_cta_text", "label": "Secondary button text", "default": "See How It Works" },
+    { "type": "url", "id": "secondary_cta_link", "label": "Secondary button link" }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Trust badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "lock", "label": "Lock" },
+            { "value": "star", "label": "Star" },
+            { "value": "paw", "label": "Paw" },
+            { "value": "check", "label": "Check" }
+          ]
+        },
+        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping $35+" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "truck", "text": "Free shipping $35+" } },
+        { "type": "badge", "settings": { "icon": "shield", "text": "30-day guarantee" } },
+        { "type": "badge", "settings": { "icon": "paw", "text": "Vet-approved" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

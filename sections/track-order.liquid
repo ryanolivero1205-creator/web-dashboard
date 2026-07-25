@@ -1,0 +1,48 @@
+{%- comment -%}
+  Real order tracking requires a logged-in customer session — Shopify does not
+  expose order lookup by number+email in theme Liquid without a private app.
+  Logged-in customers see their real orders/tracking below; guests are
+  prompted to log in (or check their shipping confirmation email directly).
+{%- endcomment -%}
+<section class="section">
+  <div class="page-width" style="max-width:640px;">
+    <div class="section__header" data-animate>
+      <h1 class="section__title">{{ 'sections.track_order.title' | t }}</h1>
+    </div>
+
+    {%- if customer -%}
+      {%- if customer.orders.size > 0 -%}
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+          {%- for order in customer.orders -%}
+            <div class="review-card">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
+                <strong>{{ order.name }}</strong>
+                <span class="badge badge--mint">{{ order.fulfillment_status | capitalize }}</span>
+              </div>
+              <p class="review-card__meta">{{ order.created_at | date: '%B %d, %Y' }}</p>
+              {%- if order.fulfillments.size > 0 -%}
+                {%- for fulfillment in order.fulfillments -%}
+                  {%- if fulfillment.tracking_url -%}
+                    <a href="{{ fulfillment.tracking_url }}" class="btn btn--outline" style="margin-top:.75rem;" target="_blank" rel="noopener">
+                      Track with {{ fulfillment.tracking_company | default: 'carrier' }}
+                    </a>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                <p style="margin-top:.5rem;color:var(--color-text-secondary);">Not shipped yet — we'll email you tracking as soon as it ships.</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p style="text-align:center;">You don't have any orders yet.</p>
+      {%- endif -%}
+    {%- else -%}
+      <div style="text-align:center;">
+        <p>{{ 'sections.track_order.help_text' | t }}</p>
+        <p>Log in to your account to see your orders and tracking links, or check the shipping confirmation email we sent you.</p>
+        <a href="{{ routes.account_login_url }}" class="btn btn--primary">Log in to track your order</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>

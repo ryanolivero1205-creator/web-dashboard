@@ -1,0 +1,57 @@
+<section class="section" style="background:var(--color-mint-light);">
+  <div class="page-width">
+    <div class="section__header" data-animate>
+      {%- if section.settings.eyebrow != blank -%}<span class="section__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="section__title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="guarantee-grid">
+      {%- for block in section.blocks -%}
+        <div class="guarantee-card" data-animate style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          {% render 'icon', name: block.settings.icon %}
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.description }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Guarantee & shipping",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop with confidence" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our promise to you and your pet" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "shield",
+          "options": [
+            { "value": "shield", "label": "Shield" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "lock", "label": "Lock" },
+            { "value": "paw", "label": "Paw" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "30-day guarantee" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Not the right fit for your pet? Contact us within 30 days for a full refund." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Guarantee & shipping",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "shield", "title": "30-day guarantee", "description": "Not the right fit for your pet? Contact us within 30 days for a full refund." } },
+        { "type": "item", "settings": { "icon": "truck", "title": "Fast, trackable shipping", "description": "Every order ships with tracking so you always know where it is." } },
+        { "type": "item", "settings": { "icon": "lock", "title": "Secure checkout", "description": "Your payment information is encrypted and never stored on our servers." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
